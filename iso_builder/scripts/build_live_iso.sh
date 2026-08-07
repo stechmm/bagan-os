@@ -82,8 +82,9 @@ echo "LANG=en_US.UTF-8" > /etc/default/locale
 
 apt-get update -qq
 
-# Install live-boot, Xorg display server, Openbox WM, Firefox/Chromium, Python3
+# Install live-boot, Xorg display server, Openbox WM, Firefox, Python3, initramfs-tools
 apt-get install -y --no-install-recommends \
+  initramfs-tools \
   live-boot \
   live-tools \
   xorg \
@@ -96,6 +97,9 @@ apt-get install -y --no-install-recommends \
   unclutter \
   alsa-utils \
   pulseaudio
+
+# Force-generate initrd.img for the installed kernel
+update-initramfs -c -k all
 
 # Create 'bagan' user (auto-login, sudoer, password: bagan)
 useradd -m -s /bin/bash -G sudo,audio,video,input,plugdev bagan
