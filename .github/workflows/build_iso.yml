@@ -35,7 +35,7 @@ jobs:
       - name: 🏗️ Build Bagan OS Live ISO
         run: |
           chmod +x ./iso_builder/scripts/build_live_iso.sh
-          sudo ./iso_builder/scripts/build_live_iso.sh
+          sudo bash -x ./iso_builder/scripts/build_live_iso.sh
 
       - name: 📊 ISO Info
         run: |
@@ -64,7 +64,7 @@ jobs:
             Myanmar's first open-source desktop OS with AI Engine built-in.
 
             ### ✨ Features
-            - 🎨 Royal Cyan Glassmorphism Desktop Shell (ကိုယ်ပိုင် Custom UI)
+            - 🎨 Royal Cyan Glassmorphism Desktop Shell
             - 🤖 Bagan AI Engine + Ollama 1-Click Model Downloader
             - 🪟 Windows App (.exe) via WINE 9.0 + DXVK 2.3 GPU Acceleration
             - 🐧 Linux App (.deb) via Bagan WSL Engine
@@ -74,14 +74,8 @@ jobs:
 
             ### 💿 Installation
             1. Download `bagan_os_2026_enterprise.iso`
-            2. Flash to USB: Use **Rufus** (Windows) or **Balena Etcher**
+            2. Flash to USB using Rufus or Balena Etcher
             3. Boot laptop from USB → Bagan OS Desktop appears automatically!
-
-            ### ⚙️ System Requirements
-            - CPU: x86_64 (Intel/AMD)
-            - RAM: 2 GB minimum (4 GB recommended)
-            - Storage: 20 GB (for full install)
-            - GPU: Any (NVIDIA/AMD/Intel supported)
 
           files: bagan_os_2026_enterprise.iso
         env:
