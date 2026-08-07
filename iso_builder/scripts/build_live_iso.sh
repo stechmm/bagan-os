@@ -258,7 +258,7 @@ fi
 grub-mkstandalone \
   --format=i386-pc \
   --output="/tmp/bagan_core.img" \
-  --install-modules="linux normal iso9660 biosdisk memdisk search tar ls all_video gfxterm" \
+  --install-modules="linux normal iso9660 biosdisk search" \
   "boot/grub/grub.cfg=${ISO_ROOT}/boot/grub/grub.cfg"
 
 if [ -f /usr/lib/grub/i386-pc/cdboot.img ]; then
