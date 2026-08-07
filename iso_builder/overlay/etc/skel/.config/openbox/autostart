@@ -1,0 +1,33 @@
+# Bagan OS Openbox Autostart Configuration
+# This file runs when a user's Openbox session starts
+
+# ============================================================
+# 1. Set desktop wallpaper (black initially)
+# ============================================================
+xsetroot -solid "#060911" &
+
+# ============================================================
+# 2. Hide the mouse cursor after 3 seconds of inactivity
+# ============================================================
+unclutter -idle 3 -root &
+
+# ============================================================
+# 3. Start Bagan OS Python Web Server (port 8080)
+# ============================================================
+sleep 1 && python3 -m http.server 8080 --directory /opt/bagan_os &
+
+# ============================================================
+# 4. Launch Chromium in full Kiosk Mode pointing to Bagan Desktop
+# ============================================================
+sleep 4 && chromium-browser \
+  --kiosk \
+  --no-sandbox \
+  --disable-infobars \
+  --disable-session-crashed-bubble \
+  --disable-translate \
+  --disable-features=TranslateUI \
+  --no-first-run \
+  --start-fullscreen \
+  --disable-pinch \
+  --overscroll-history-navigation=0 \
+  --app=http://127.0.0.1:8080 &

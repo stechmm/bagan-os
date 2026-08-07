@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bagan OS Enterprise Ultra v3.0</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-default wallpaper-1 font-pyidaungsu iconpack-bagan">
+
+  <!-- Desktop Layer -->
+  <div id="desktop" class="desktop">
+    <!-- Desktop Icons Grid (Single Click Selects, Double Click Opens App) -->
+    <div class="desktop-grid" id="desktop-grid">
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('myspace')">
+        <div class="icon-wrapper cyan-glow">
+          <i data-lucide="monitor"></i>
+        </div>
+        <span class="icon-label">My Space</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('deepseek_ai')">
+        <div class="icon-wrapper cyan-glow">
+          <i data-lucide="bot"></i>
+        </div>
+        <span class="icon-label">DeepSeek AI</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('bagan_archiver')">
+        <div class="icon-wrapper orange-glow">
+          <i data-lucide="archive"></i>
+        </div>
+        <span class="icon-label">Bagan Archiver</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('sys_tweak')">
+        <div class="icon-wrapper orange-glow">
+          <i data-lucide="sliders"></i>
+        </div>
+        <span class="icon-label">System Tweaker</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('appstore')">
+        <div class="icon-wrapper magenta-glow">
+          <i data-lucide="shopping-bag"></i>
+        </div>
+        <span class="icon-label">App Store</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('code_ide')">
+        <div class="icon-wrapper purple-glow">
+          <i data-lucide="code-2"></i>
+        </div>
+        <span class="icon-label">Bagan IDE</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('media_viewer')">
+        <div class="icon-wrapper cyan-glow">
+          <i data-lucide="image"></i>
+        </div>
+        <span class="icon-label">Media Player</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('music_player')">
+        <div class="icon-wrapper blue-glow">
+          <i data-lucide="music"></i>
+        </div>
+        <span class="icon-label">Music Player</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('browser')">
+        <div class="icon-wrapper green-glow">
+          <i data-lucide="globe"></i>
+        </div>
+        <span class="icon-label">Web Browser</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('clock_app')">
+        <div class="icon-wrapper orange-glow">
+          <i data-lucide="clock"></i>
+        </div>
+        <span class="icon-label">World Clock</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('terminal')">
+        <div class="icon-wrapper cyan-glow">
+          <i data-lucide="terminal"></i>
+        </div>
+        <span class="icon-label">Bagan Shell</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('explorer')">
+        <div class="icon-wrapper blue-glow">
+          <i data-lucide="folder-open"></i>
+        </div>
+        <span class="icon-label">File Manager</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('sysmon')">
+        <div class="icon-wrapper green-glow">
+          <i data-lucide="activity"></i>
+        </div>
+        <span class="icon-label">System Monitor</span>
+      </div>
+      <div class="desktop-icon" onclick="BaganOS.selectDesktopIcon(this)" ondblclick="WindowManager.openApp('notepad')">
+        <div class="icon-wrapper orange-glow">
+          <i data-lucide="file-text"></i>
+        </div>
+        <span class="icon-label">Bagan Notes</span>
+      </div>
+    </div>
+
+    <!-- Windows Workspace Container -->
+    <div id="window-container" class="window-container"></div>
+
+    <!-- Top Status Bar -->
+    <header class="top-bar glass">
+      <div class="top-left">
+        <button class="os-menu-btn" id="os-launcher-toggle" title="Bagan Launcher" onclick="BaganOS.toggleLauncher()">
+          <img src="assets/start_logo.png" class="start-btn-img" alt="Bagan Start">
+          <span class="brand-name">Bagan OS</span>
+        </button>
+        <div class="menu-items-group">
+          <span class="active-app-title" id="active-app-name">Desktop</span>
+        </div>
+
+        <!-- Virtual Desktops / Workspaces Switcher -->
+        <div style="display:flex; gap:4px; margin-left:14px; background:rgba(0,0,0,0.3); padding:2px 6px; border-radius:12px; border:1px solid rgba(255,255,255,0.1);">
+          <div class="workspace-pill active" id="ws-pill-1" onclick="BaganOS.switchWorkspace(1)" title="Workspace 1 (Main)">1</div>
+          <div class="workspace-pill" id="ws-pill-2" onclick="BaganOS.switchWorkspace(2)" title="Workspace 2 (Dev)">2</div>
+          <div class="workspace-pill" id="ws-pill-3" onclick="BaganOS.switchWorkspace(3)" title="Workspace 3 (Media)">3</div>
+        </div>
+      </div>
+
+      <div class="top-right">
+        <!-- System Tray Overflow Button (Chevron Icon Only) -->
+        <div class="status-badge" id="system-tray-btn" onclick="BaganOS.toggleTrayPopover()" title="System Tray Micro Icons" style="padding:4px 6px;">
+          <i data-lucide="chevron-up" style="color:var(--text-primary); width:16px; height:16px;"></i>
+        </div>
+
+        <!-- Spotlight Launcher Trigger -->
+        <div class="status-badge" onclick="BaganOS.toggleSpotlight()" title="Spotlight Search (Ctrl+Space)">
+          <i data-lucide="search"></i>
+          <span class="status-text">Search</span>
+        </div>
+
+        <div class="status-badge" id="wifi-btn" title="Network: Connected (Bagan-Fiber-5G)" onclick="BaganOS.toggleWifiPopover()">
+          <i data-lucide="wifi"></i>
+        </div>
+        <div class="status-badge" id="battery-btn" title="Bagan OS Action Center" onclick="BaganOS.toggleBatteryPopover()">
+          <i data-lucide="battery-charging"></i>
+          <span class="status-text">98%</span>
+        </div>
+        <div class="clock-widget" id="clock-widget" title="Calendar & Clock" onclick="BaganOS.toggleCalendarPopover()">
+          <span id="clock-time">10:42 AM</span>
+          <span id="clock-date">Thu, Aug 6</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SYSTEM TRAY OVERFLOW POPOVER (IN-PLACE LIVE ACTIONS, NO DISAPPEARING) -->
+    <div class="control-center glass hidden" id="tray-popover" onclick="event.stopPropagation()" style="width:220px; padding:14px 16px; border-radius:16px;">
+      <div class="tray-icon-grid">
+        <!-- Row 1 -->
+        <div class="tray-icon-btn" onclick="WindowManager.openApp('deepseek_ai'); this.classList.toggle('active');" title="DeepSeek AI Assistant">
+          <i data-lucide="bot" style="color:var(--accent-cyan);"></i>
+        </div>
+        <div class="tray-icon-btn" onclick="WindowManager.openApp('bagan_archiver'); this.classList.toggle('active');" title="Bagan Archiver Pro">
+          <i data-lucide="archive" style="color:var(--accent-gold);"></i>
+        </div>
+        <div class="tray-icon-btn" onclick="WindowManager.openApp('sys_tweak'); this.classList.toggle('active');" title="System Tweaker">
+          <i data-lucide="sliders" style="color:var(--accent-orange);"></i>
+        </div>
+        <div class="tray-icon-btn" onclick="BaganOS.toggleLanguage(); this.classList.toggle('active');" title="Keyboard IME (Ctrl+Shift)">
+          <i data-lucide="languages" style="color:var(--accent-orange);"></i>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="tray-icon-btn" onclick="WindowManager.openApp('browser'); this.classList.toggle('active');" title="Web Browser">
+          <i data-lucide="globe" style="color:var(--accent-green);"></i>
+        </div>
+        <div class="tray-icon-btn" onclick="this.classList.toggle('active');" title="Security Defender">
+          <i data-lucide="shield-check" style="color:var(--accent-blue);"></i>
+        </div>
+        <div class="tray-icon-btn" onclick="this.classList.toggle('active');" title="Bluetooth 5.3">
+          <i data-lucide="bluetooth" style="color:var(--accent-purple);"></i>
+        </div>
+        <div class="tray-icon-btn" onclick="WindowManager.arrangeCascade(); this.classList.toggle('active');" title="Arrange Windows">
+          <i data-lucide="layout-grid" style="color:var(--accent-magenta);"></i>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="tray-icon-btn" onclick="WindowManager.openApp('music_player'); this.classList.toggle('active');" title="Audio Synthesizer">
+          <i data-lucide="music" style="color:var(--accent-cyan);"></i>
+        </div>
+        <div class="tray-icon-btn" onclick="WindowManager.openApp('notepad'); this.classList.toggle('active');" title="Quick Notes">
+          <i data-lucide="file-text" style="color:var(--accent-gold);"></i>
+        </div>
+        <div class="tray-icon-btn" onclick="BaganOS.lockSession();" title="Lock Session (Ctrl+Alt+L)">
+          <i data-lucide="lock" style="color:#ff5f56;"></i>
+        </div>
+        <div class="tray-icon-btn" onclick="WindowManager.openApp('settings'); this.classList.toggle('active');" title="Settings">
+          <i data-lucide="settings" style="color:var(--text-secondary);"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAGAN OS ULTRA-COMPACT LUXURY ACTION CENTER POPOVER -->
+    <div class="control-center glass hidden" id="battery-popover" onclick="event.stopPropagation()" style="width:260px; border-radius:16px; padding:12px 14px;">
+      
+      <!-- Quick Action Toggles Grid -->
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:10px;">
+        
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="quick-toggle-pill active" onclick="BaganOS.toggleWifiPopover()" style="width:100%; display:flex; align-items:center; justify-content:center;" title="WiFi: Bagan-Fiber-5G">
+            <i data-lucide="wifi" style="width:14px; height:14px;"></i>
+          </div>
+          <span style="font-size:10px; margin-top:4px; color:var(--text-secondary); text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:75px;">Fiber 5G</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="quick-toggle-pill active" onclick="this.classList.toggle('active')" style="width:100%; display:flex; align-items:center; justify-content:center;" title="Bluetooth Connected">
+            <i data-lucide="bluetooth" style="width:14px; height:14px;"></i>
+          </div>
+          <span style="font-size:10px; margin-top:4px; color:var(--text-secondary); text-align:center;">Bluetooth</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="quick-toggle-pill" onclick="this.classList.toggle('active'); BaganOS.toggleAirplaneMode(this);" style="width:100%; display:flex; align-items:center; justify-content:center;" title="Airplane mode">
+            <i data-lucide="plane" style="width:14px; height:14px;"></i>
+          </div>
+          <span style="font-size:10px; margin-top:4px; color:var(--text-secondary); text-align:center;">Airplane</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="quick-toggle-pill" onclick="this.classList.toggle('active'); WindowManager.openApp('sys_tweak');" style="width:100%; display:flex; align-items:center; justify-content:center;" title="System Themes">
+            <i data-lucide="palette" style="width:14px; height:14px;"></i>
+          </div>
+          <span style="font-size:10px; margin-top:4px; color:var(--text-secondary); text-align:center;">Themes</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="quick-toggle-pill active" id="energy-saver-pill" onclick="this.classList.toggle('active'); BaganOS.toggleEnergySaver(this);" style="width:100%; display:flex; align-items:center; justify-content:center;" title="Energy Saver Active">
+            <i data-lucide="battery-charging" style="width:14px; height:14px;"></i>
+          </div>
+          <span style="font-size:10px; margin-top:4px; color:var(--text-secondary); text-align:center;">Eco Saver</span>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <div class="quick-toggle-pill" onclick="this.classList.toggle('active')" style="width:100%; display:flex; align-items:center; justify-content:center;" title="Captions">
+            <i data-lucide="captions" style="width:14px; height:14px;"></i>
+          </div>
+          <span style="font-size:10px; margin-top:4px; color:var(--text-secondary); text-align:center;">Captions</span>
+        </div>
+
+      </div>
+
+      <div style="height:1px; background:rgba(255,255,255,0.08); margin:8px 0;"></div>
+
+      <!-- Sliders -->
+      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:8px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <i data-lucide="sun" style="width:14px; height:14px; color:var(--accent-cyan); flex-shrink:0;"></i>
+          <input type="range" min="20" max="100" value="90" class="win11-slider" oninput="BaganOS.setBrightness(this.value)" style="flex:1;">
+        </div>
+        
+        <div style="display:flex; align-items:center; gap:10px;">
+          <i data-lucide="volume-2" style="width:14px; height:14px; color:var(--accent-purple); flex-shrink:0;"></i>
+          <input type="range" min="0" max="100" value="75" class="win11-slider" style="flex:1;" oninput="BaganOS.setVolume(this.value)">
+          <i data-lucide="sliders-horizontal" style="width:13px; height:13px; color:var(--text-muted); flex-shrink:0; cursor:pointer;" onclick="WindowManager.openApp('settings')" title="Audio Mixer"></i>
+        </div>
+      </div>
+
+      <div style="height:1px; background:rgba(255,255,255,0.08); margin:8px 0;"></div>
+
+      <!-- Compact Footer Bar -->
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-top:2px;">
+        <div style="display:flex; align-items:center; gap:6px; font-size:11px; font-weight:600; color:var(--text-primary);">
+          <i data-lucide="battery-charging" style="color:var(--accent-green); width:14px; height:14px;"></i>
+          <span>98% Battery</span>
+        </div>
+        <button class="notepad-btn" style="padding:4px; border-radius:50%; background:transparent !important; border:none !important;" onclick="WindowManager.openApp('settings');" title="All Settings">
+          <i data-lucide="settings" style="width:14px; height:14px; color:var(--text-primary);"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- GLOBAL SPOTLIGHT COMMAND PALETTE OVERLAY -->
+    <div class="app-launcher-overlay hidden" id="spotlight-overlay" onclick="if(event.target.id==='spotlight-overlay') BaganOS.toggleSpotlight()">
+      <div class="launcher-card glass" style="width:580px; padding:18px; border-color:var(--accent-cyan);">
+        <div class="launcher-search-box" style="margin-bottom:12px; border-color:var(--accent-cyan);">
+          <i data-lucide="search" style="color:var(--accent-cyan);"></i>
+          <input type="text" id="spotlight-input" placeholder="Type a command, app name, file, or math (e.g. 54 * 12)..." oninput="BaganOS.renderSpotlightResults(this.value)">
+        </div>
+        <div id="spotlight-results" style="max-height:260px; overflow-y:auto;"></div>
+      </div>
+    </div>
+
+    <!-- SESSION LOCK SCREEN OVERLAY -->
+    <div class="app-launcher-overlay hidden" id="lock-screen-overlay" style="z-index:200000; background:rgba(5,8,16,0.92); backdrop-filter:blur(40px);">
+      <div style="text-align:center; color:#fff; display:flex; flex-direction:column; align-items:center; gap:16px;">
+        <img src="assets/start_logo.png" style="width:80px; height:80px; filter:drop-shadow(0 0 15px var(--accent-cyan));">
+        <div>
+          <h2 style="font-size:36px; font-weight:700; font-family:'JetBrains Mono', monospace;" id="lock-screen-time">10:42 AM</h2>
+          <div style="font-size:14px; color:var(--text-secondary);" id="lock-screen-date">Friday, August 7</div>
+        </div>
+        <div style="margin-top:10px;">
+          <div style="font-weight:600; font-size:15px; margin-bottom:8px;">Bagan OS Admin Profile</div>
+          <div style="display:flex; gap:8px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); padding:8px 14px; border-radius:var(--radius-md);">
+            <input type="password" id="lock-pass-input" placeholder="Enter PIN (Default: 1234)" style="background:transparent; border:none; outline:none; color:#fff; font-size:14px; text-align:center;" onkeydown="if(event.key==='Enter') BaganOS.unlockSession()">
+            <button class="notepad-btn" style="background:var(--accent-cyan); color:#000; font-weight:bold;" onclick="BaganOS.unlockSession()">Unlock</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UBUNTU/WINDOWS STYLE 3-LEVEL NAVIGABLE CALENDAR POPOVER -->
+    <div class="control-center glass hidden" id="calendar-popover" onclick="event.stopPropagation()" style="width:340px !important; padding:20px 22px !important; border-radius:20px !important;">
+      <div style="text-align:center; padding-bottom:14px; border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:14px;">
+        <div style="font-size:28px; font-weight:700; font-family:'JetBrains Mono', monospace; color:var(--accent-cyan); text-shadow:0 0 12px rgba(0,242,254,0.4);" id="ubuntu-cal-time">10:42:15 AM</div>
+        <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;" id="ubuntu-cal-date">Friday, August 7, 2026</div>
+      </div>
+      
+      <!-- Interactive Level Header Row (Days -> Months -> Years) -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <div id="calendar-month-year" style="display:flex; align-items:center; gap:8px;"></div>
+        <button class="notepad-btn" style="padding:4px 10px; font-size:11px;" onclick="WindowManager.openApp('clock_app')"><i data-lucide="clock"></i> Open Clock</button>
+      </div>
+      
+      <!-- Interactive Grid (Switches between Days Grid, 12 Months Grid, 12 Years Grid) -->
+      <div id="calendar-days-grid" style="min-height:220px;"></div>
+    </div>
+
+    <!-- WIFI NETWORK SELECTOR POPOVER -->
+    <div class="control-center glass hidden" id="wifi-popover" onclick="event.stopPropagation()" style="width:280px; right:120px; top:44px;">
+      <div class="control-header">
+        <h4 style="display:flex; align-items:center; gap:6px; font-size:12px;"><i data-lucide="wifi" style="width:14px; height:14px; color:var(--accent-cyan);"></i> WiFi Networks</h4>
+        <span class="os-version-tag">On</span>
+      </div>
+      <div id="wifi-networks-list" style="margin-bottom:10px;"></div>
+      <button class="notepad-btn" style="width:100%; justify-content:center; font-size:11px;" onclick="alert('Network diagnostics: Connection stable.')">WiFi Settings</button>
+    </div>
+
+    <!-- App Launcher Modal Grid -->
+    <div class="app-launcher-overlay hidden" id="app-launcher" onclick="BaganOS.closeLauncher(event)">
+      <div class="launcher-card glass">
+        <div class="launcher-search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="launcher-search" placeholder="Search Bagan OS apps, files..." oninput="BaganOS.filterLauncherApps(this.value)">
+        </div>
+        <div class="launcher-section-title">System Applications Suite</div>
+        <div class="launcher-apps-grid" id="launcher-grid">
+          <div class="launcher-app-item" onclick="WindowManager.openApp('myspace'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large cyan-glow"><i data-lucide="monitor"></i></div>
+            <span>My Space</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('deepseek_ai'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large cyan-glow"><i data-lucide="bot"></i></div>
+            <span>DeepSeek AI</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('bagan_archiver'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large orange-glow"><i data-lucide="archive"></i></div>
+            <span>Bagan Archiver</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('sys_tweak'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large orange-glow"><i data-lucide="sliders"></i></div>
+            <span>System Tweaker</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('settings'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large purple-glow"><i data-lucide="settings"></i></div>
+            <span>Settings</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('appstore'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large magenta-glow"><i data-lucide="shopping-bag"></i></div>
+            <span>App Store</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('code_ide'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large purple-glow"><i data-lucide="code-2"></i></div>
+            <span>Bagan IDE</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('media_viewer'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large cyan-glow"><i data-lucide="image"></i></div>
+            <span>Media Player</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('music_player'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large blue-glow"><i data-lucide="music"></i></div>
+            <span>Music Player</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('browser'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large green-glow"><i data-lucide="globe"></i></div>
+            <span>Web Browser</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('clock_app'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large orange-glow"><i data-lucide="clock"></i></div>
+            <span>World Clock</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('terminal'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large cyan-glow"><i data-lucide="terminal"></i></div>
+            <span>Bagan Shell</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('explorer'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large blue-glow"><i data-lucide="folder-open"></i></div>
+            <span>File Manager</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('sysmon'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large green-glow"><i data-lucide="activity"></i></div>
+            <span>System Monitor</span>
+          </div>
+          <div class="launcher-app-item" onclick="WindowManager.openApp('notepad'); BaganOS.toggleLauncher();">
+            <div class="app-icon-large orange-glow"><i data-lucide="file-text"></i></div>
+            <span>Bagan Notes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom App Dock -->
+    <div class="dock-container">
+      <div class="dock glass">
+        <div class="dock-item" onclick="BaganOS.toggleLauncher()" title="Bagan Start Menu">
+          <div class="dock-icon launcher-icon">
+            <img src="assets/start_logo.png" class="dock-start-img" alt="Bagan Start">
+          </div>
+        </div>
+        <div class="dock-divider"></div>
+        <div class="dock-item" data-app="myspace" onclick="WindowManager.openApp('myspace')" title="My Space">
+          <div class="dock-icon cyan-glow"><i data-lucide="monitor"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="deepseek_ai" onclick="WindowManager.openApp('deepseek_ai')" title="DeepSeek AI Assistant">
+          <div class="dock-icon cyan-glow"><i data-lucide="bot"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="bagan_archiver" onclick="WindowManager.openApp('bagan_archiver')" title="Bagan Archiver Pro (WinRAR)">
+          <div class="dock-icon orange-glow"><i data-lucide="archive"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="sys_tweak" onclick="WindowManager.openApp('sys_tweak')" title="System Tweaker">
+          <div class="dock-icon orange-glow"><i data-lucide="sliders"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="appstore" onclick="WindowManager.openApp('appstore')" title="Bagan App Store">
+          <div class="dock-icon magenta-glow"><i data-lucide="shopping-bag"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="media_viewer" onclick="WindowManager.openApp('media_viewer')" title="Media Player">
+          <div class="dock-icon cyan-glow"><i data-lucide="image"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="music_player" onclick="WindowManager.openApp('music_player')" title="Music Player">
+          <div class="dock-icon blue-glow"><i data-lucide="music"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="browser" onclick="WindowManager.openApp('browser')" title="Web Browser">
+          <div class="dock-icon green-glow"><i data-lucide="globe"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="clock_app" onclick="WindowManager.openApp('clock_app')" title="World Clock">
+          <div class="dock-icon orange-glow"><i data-lucide="clock"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="terminal" onclick="WindowManager.openApp('terminal')" title="Bagan Shell">
+          <div class="dock-icon cyan-glow"><i data-lucide="terminal"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="explorer" onclick="WindowManager.openApp('explorer')" title="File Manager">
+          <div class="dock-icon blue-glow"><i data-lucide="folder-open"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+        <div class="dock-item" data-app="code_ide" onclick="WindowManager.openApp('code_ide')" title="Bagan Code Studio IDE">
+          <div class="dock-icon purple-glow"><i data-lucide="code-2"></i></div>
+          <div class="dock-dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LUXURY BAGAN OS RIGHT-CLICK CONTEXT MENU WITH OPEN & DELETE -->
+    <div class="context-menu glass hidden" id="context-menu">
+      
+      <!-- Open Item -->
+      <div class="context-item" onclick="BaganOS.openSelectedDesktopItem()">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <i data-lucide="folder-open" style="color:var(--accent-cyan); width:15px; height:15px;"></i> Open (ဖွင့်ရန်)
+        </div>
+        <span class="hotkey-tag">Enter</span>
+      </div>
+
+      <div class="context-divider"></div>
+
+      <!-- View Submenu Trigger -->
+      <div class="context-item has-submenu" onmouseenter="BaganOS.showSubmenu('ctx-submenu-view')" onmouseleave="BaganOS.hideSubmenu('ctx-submenu-view')">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <i data-lucide="grid" style="color:var(--accent-cyan); width:15px; height:15px;"></i> View Desktop Icons
+        </div>
+        <i data-lucide="chevron-right" class="submenu-arrow"></i>
+        
+        <!-- View Submenu Flyout -->
+        <div class="context-submenu glass hidden" id="ctx-submenu-view">
+          <div class="context-item" onclick="BaganOS.setDesktopIconSize('large')">
+            <i data-lucide="maximize-2" style="width:14px; height:14px;"></i> Large Icons <span class="hotkey-tag">Ctrl+Shift+2</span>
+          </div>
+          <div class="context-item" onclick="BaganOS.setDesktopIconSize('medium')">
+            <i data-lucide="square" style="width:14px; height:14px;"></i> Medium Icons <span class="hotkey-tag">Ctrl+Shift+3</span>
+          </div>
+          <div class="context-item" onclick="BaganOS.setDesktopIconSize('small')">
+            <i data-lucide="minimize-2" style="width:14px; height:14px;"></i> Small Icons <span class="hotkey-tag">Ctrl+Shift+4</span>
+          </div>
+          <div class="context-divider"></div>
+          <div class="context-item" onclick="BaganOS.toggleDesktopIcons()">
+            <i data-lucide="eye" style="width:14px; height:14px; color:var(--accent-green);"></i> Show Desktop Icons
+          </div>
+        </div>
+      </div>
+
+      <!-- Sort by Submenu Trigger -->
+      <div class="context-item has-submenu" onmouseenter="BaganOS.showSubmenu('ctx-submenu-sort')" onmouseleave="BaganOS.hideSubmenu('ctx-submenu-sort')">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <i data-lucide="arrow-up-down" style="color:var(--accent-orange); width:15px; height:15px;"></i> Sort Desktop Icons
+        </div>
+        <i data-lucide="chevron-right" class="submenu-arrow"></i>
+        
+        <!-- Sort Submenu Flyout -->
+        <div class="context-submenu glass hidden" id="ctx-submenu-sort">
+          <div class="context-item" onclick="BaganOS.sortDesktopIcons('name')"><i data-lucide="type" style="width:14px; height:14px;"></i> Sort by Name</div>
+          <div class="context-item" onclick="BaganOS.sortDesktopIcons('type')"><i data-lucide="file-type" style="width:14px; height:14px;"></i> Sort by App Type</div>
+        </div>
+      </div>
+
+      <!-- New Item Submenu Trigger -->
+      <div class="context-item has-submenu" onmouseenter="BaganOS.showSubmenu('ctx-submenu-new')" onmouseleave="BaganOS.hideSubmenu('ctx-submenu-new')">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <i data-lucide="plus-circle" style="color:var(--accent-green); width:15px; height:15px;"></i> New Item (အသစ်ပြုလုပ်ရန်)
+        </div>
+        <i data-lucide="chevron-right" class="submenu-arrow"></i>
+        
+        <!-- New Item Submenu Flyout (New Folder included!) -->
+        <div class="context-submenu glass hidden" id="ctx-submenu-new">
+          <div class="context-item" onclick="BaganOS.createNewFolder('/home/user/Desktop')">
+            <i data-lucide="folder-plus" style="color:var(--accent-gold); width:14px; height:14px;"></i> New Folder (ဖိုင်တွဲသစ်)
+          </div>
+          <div class="context-item" onclick="WindowManager.openApp('notepad')">
+            <i data-lucide="file-text" style="width:14px; height:14px;"></i> Text Document
+          </div>
+          <div class="context-item" onclick="WindowManager.openApp('code_ide')">
+            <i data-lucide="code" style="width:14px; height:14px;"></i> Bagan Code Project
+          </div>
+        </div>
+      </div>
+
+      <!-- Clipboard Paste Option -->
+      <div class="context-item" id="ctx-paste-btn" onclick="BaganOS.pasteItem('/home/user/Desktop')">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <i data-lucide="clipboard" style="color:var(--accent-gold); width:15px; height:15px;"></i> Paste (ကူးယူထည့်သွင်း)
+        </div>
+        <span class="hotkey-tag">Ctrl+V</span>
+      </div>
+
+      <!-- Delete Option -->
+      <div class="context-item" onclick="BaganOS.deleteSelectedItemFromDesktop()">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <i data-lucide="trash-2" style="color:#ff5f56; width:15px; height:15px;"></i> Delete (ဖျက်ဆီးရန်)
+        </div>
+        <span class="hotkey-tag">Del</span>
+      </div>
+
+      <div class="context-divider"></div>
+
+      <!-- Action Items -->
+      <div class="context-item" onclick="WindowManager.openApp('settings', { tab: 'system' })">
+        <i data-lucide="tv" style="color:var(--accent-cyan); width:15px; height:15px;"></i> Display Settings
+      </div>
+      <div class="context-item" onclick="WindowManager.openApp('sys_tweak')">
+        <i data-lucide="palette" style="color:var(--accent-purple); width:15px; height:15px;"></i> Personalize & Themes
+      </div>
+      <div class="context-item" onclick="WindowManager.openApp('bagan_archiver')">
+        <i data-lucide="archive" style="color:var(--accent-gold); width:15px; height:15px;"></i> Bagan Archiver Pro
+      </div>
+      <div class="context-item" onclick="WindowManager.openApp('deepseek_ai')">
+        <i data-lucide="bot" style="color:var(--accent-cyan); width:15px; height:15px;"></i> DeepSeek AI Assistant
+      </div>
+      <div class="context-item" onclick="WindowManager.openApp('terminal')">
+        <i data-lucide="terminal" style="color:var(--accent-green); width:15px; height:15px;"></i> Open in Bagan Shell
+      </div>
+
+      <div class="context-divider"></div>
+
+      <div class="context-item" onclick="BaganOS.lockSession()">
+        <i data-lucide="lock" style="color:#ff5f56; width:15px; height:15px;"></i> Lock Session <span class="hotkey-tag">Ctrl+Alt+L</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/kernel.js"></script>
+  <script src="js/wm.js"></script>
+  <script src="js/apps/myspace.js"></script>
+  <script src="js/apps/deepseek_ai.js"></script>
+  <script src="js/apps/archiver.js"></script>
+  <script src="js/apps/system_tweak.js"></script>
+  <script src="js/apps/terminal.js"></script>
+  <script src="js/apps/explorer.js"></script>
+  <script src="js/apps/sysmon.js"></script>
+  <script src="js/apps/settings.js"></script>
+  <script src="js/apps/notepad.js"></script>
+  <script src="js/apps/code_ide.js"></script>
+  <script src="js/apps/calculator.js"></script>
+  <script src="js/apps/snake_game.js"></script>
+  <script src="js/apps/media_viewer.js"></script>
+  <script src="js/apps/music_player.js"></script>
+  <script src="js/apps/browser.js"></script>
+  <script src="js/apps/clock_app.js"></script>
+  <script src="js/apps/appstore.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+      BaganOS.init();
+    });
+  </script>
+</body>
+</html>

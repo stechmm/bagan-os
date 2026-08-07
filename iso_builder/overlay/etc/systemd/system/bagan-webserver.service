@@ -1,0 +1,19 @@
+[Unit]
+Description=Bagan OS Web Desktop Server
+Documentation=https://github.com/bagan-os/bagan-os
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=bagan
+Group=bagan
+WorkingDirectory=/opt/bagan_os
+ExecStart=/usr/bin/python3 -m http.server 8080
+Restart=always
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

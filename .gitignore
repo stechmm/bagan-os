@@ -1,0 +1,12 @@
+# Git ignore rules for Bagan OS
+*.iso
+*.zip
+*.pyc
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+/tmp/
+build_*.py
+bagan_os_v3_*.iso

@@ -1,0 +1,32 @@
+[Unit]
+Description=Bagan OS Chromium Kiosk Desktop Launcher
+After=bagan-webserver.service bagan-xorg.service
+Wants=bagan-webserver.service
+
+[Service]
+Type=simple
+User=bagan
+Group=bagan
+Environment=DISPLAY=:0
+Environment=HOME=/home/bagan
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+ExecStartPre=/bin/sleep 4
+ExecStart=/usr/bin/chromium-browser \
+  --kiosk \
+  --no-sandbox \
+  --disable-infobars \
+  --disable-session-crashed-bubble \
+  --disable-translate \
+  --disable-features=TranslateUI \
+  --no-first-run \
+  --start-fullscreen \
+  --disable-pinch \
+  --overscroll-history-navigation=0 \
+  --app=http://127.0.0.1:8080
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=graphical.target
