@@ -97,9 +97,10 @@ apt-get install -y --no-install-recommends \
   alsa-utils \
   pulseaudio
 
-# Create 'bagan' user (auto-login, sudoer)
+# Create 'bagan' user (auto-login, sudoer, password: bagan)
 useradd -m -s /bin/bash -G sudo,audio,video,input,plugdev bagan
-echo 'bagan:' | chpasswd
+echo 'bagan:bagan' | chpasswd
+passwd -d bagan
 echo 'bagan ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/bagan
 chmod 0440 /etc/sudoers.d/bagan
 
