@@ -313,43 +313,46 @@ GRUB_EOF
 echo "  OK: GRUB boot menu configured"
 
 # ===========================================================================
-# PHASE 7: Package Final Bootable ISO with xorriso
-#           BIOS (El Torito) + UEFI (EFI System Partition) dual boot
+# PHASE 7: Package Final Bootable ISO with xorriso (BIOS + UEFI)
 # ===========================================================================
 echo "[7/7] Packaging final bootable ISO with xorriso (BIOS + UEFI)..."
 
-# Install GRUB into ISO root for BIOS boot
+# Install GRUB BIOS boot image into ISO root
+mkdir -p "${ISO_ROOT}/boot/grub/i386-pc"
+cp /usr/lib/grub/i386-pc/*.mod "${ISO_ROOT}/boot/grub/i386-pc/" 2>/dev/null || true
+
 grub-mkstandalone \
   --format=i386-pc \
-  --output="${ISO_ROOT}/boot/grub/core.img" \
-  --install-modules="linux normal iso9660 biosdisk memdisk search tar ls" \
+  --output="/tmp/bagan_core.img" \
+  --install-modules="linux normal iso9660 biosdisk memdisk search tar ls all_video gfxterm" \
   --modules="linux normal iso9660 biosdisk search" \
-  --locales="" \
-  --themes="" \
   "boot/grub/grub.cfg=${ISO_ROOT}/boot/grub/grub.cfg"
 
-cat /usr/lib/grub/i386-pc/cdboot.img "${ISO_ROOT}/boot/grub/core.img" \
-  > "${ISO_ROOT}/boot/grub/bios.img"
+# Concatenate cdboot.img + core.img
+cat /usr/lib/grub/i386-pc/cdboot.img /tmp/bagan_core.img > "${ISO_ROOT}/boot/grub/bios.img"
 
-# Create EFI image for UEFI boot
+# Create EFI boot image
 mkdir -p "${ISO_ROOT}/EFI/boot"
 grub-mkstandalone \
   --format=x86_64-efi \
   --output="${ISO_ROOT}/EFI/boot/bootx64.efi" \
-  --install-modules="linux normal iso9660 efidisk search" \
-  --locales="" \
-  --themes="" \
+  --install-modules="linux normal iso9660 efidisk search all_video gfxterm" \
   "boot/grub/grub.cfg=${ISO_ROOT}/boot/grub/grub.cfg"
 
-# Create EFI FAT image
-dd if=/dev/zero of="${ISO_ROOT}/boot/grub/efi.img" bs=1M count=10 2>/dev/null
-mkfs.vfat "${ISO_ROOT}/boot/grub/efi.img"
-mmd -i "${ISO_ROOT}/boot/grub/efi.img" ::/EFI ::/EFI/boot
-mcopy -i "${ISO_ROOT}/boot/grub/efi.img" \
-  "${ISO_ROOT}/EFI/boot/bootx64.efi" \
-  ::/EFI/boot/bootx64.efi
+# Build FAT EFI image
+EFI_IMG="${ISO_ROOT}/boot/grub/efi.img"
+dd if=/dev/zero of="${EFI_IMG}" bs=1M count=10 2>/dev/null
+mkfs.vfat "${EFI_IMG}"
+mmd -i "${EFI_IMG}" ::/EFI ::/EFI/boot
+mcopy -i "${EFI_IMG}" "${ISO_ROOT}/EFI/boot/bootx64.efi" ::/EFI/boot/bootx64.efi
 
 echo "  OK: GRUB BIOS + UEFI images prepared"
+
+# Find boot_hybrid.img for MBR embedding
+HYBRID_MBR=""
+if [ -f /usr/lib/grub/i386-pc/boot_hybrid.img ]; then
+  HYBRID_MBR="--grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img"
+fi
 
 # Build final ISO
 xorriso -as mkisofs \
@@ -362,7 +365,7 @@ xorriso -as mkisofs \
   -boot-info-table \
   --eltorito-catalog boot/grub/boot.cat \
   --grub2-boot-info \
-  --grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img \
+  ${HYBRID_MBR} \
   -eltorito-alt-boot \
   -e boot/grub/efi.img \
   -no-emul-boot \
@@ -377,11 +380,10 @@ echo ""
 echo "╔══════════════════════════════════════════════════════╗"
 echo "║              BUILD COMPLETE!                         ║"
 echo "╠══════════════════════════════════════════════════════╣"
-echo "║  ISO  : $(basename ${OUTPUT_ISO})"
-echo "║  Size : ${ISO_SIZE}"
-echo "║  SHA256: ${ISO_SHA:0:32}..."
+echo "  ISO  : $(basename ${OUTPUT_ISO})"
+echo "  Size : ${ISO_SIZE}"
+echo "  SHA  : ${ISO_SHA:0:40}..."
 echo "╠══════════════════════════════════════════════════════╣"
-echo "║  Flash to USB:                                       ║"
-echo "║  sudo dd if=$(basename $OUTPUT_ISO) of=/dev/sdX bs=4M"
-echo "║  (Windows: Use Rufus or Balena Etcher)               ║"
+echo "  Flash: sudo dd if=$(basename $OUTPUT_ISO) of=/dev/sdX bs=4M"
+echo "  OR   : Use Rufus / Balena Etcher on Windows"
 echo "╚══════════════════════════════════════════════════════╝"
