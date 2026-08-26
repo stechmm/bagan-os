@@ -1,0 +1,15 @@
+Source: bagan-welcome
+Section: utils
+Priority: optional
+Maintainer: Bagan OS Team <hello@bagan-os.local>
+Build-Depends: debhelper-compat (= 13), dh-python, python3-all
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: bagan-welcome
+Architecture: all
+Depends: ${misc:Depends}, ${python3:Depends}, python3-pyqt6, fonts-noto-core
+Description: first-run assistant for Bagan OS
+ Bilingual setup experience for language, keyboard, updates, drivers,
+ applications, and other initial Bagan OS preferences.
+

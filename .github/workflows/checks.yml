@@ -1,0 +1,25 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install package tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debhelper dh-python python3-all python3-pyqt6 desktop-file-utils
+      - name: Run repository checks
+        run: bash scripts/check.sh
+      - name: Build Debian package
+        run: dpkg-buildpackage -us -uc -b
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: bagan-welcome-deb
+          path: ../bagan-welcome_*.deb
+

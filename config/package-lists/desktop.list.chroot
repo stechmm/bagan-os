@@ -1,0 +1,16 @@
+kubuntu-desktop-minimal
+plasma-discover
+plasma-discover-backend-flatpak
+flatpak
+fonts-noto-core
+fonts-noto-extra
+fonts-noto-color-emoji
+ibus
+ibus-table
+language-pack-my
+language-pack-kde-my
+python3
+python3-pyqt6
+software-properties-qt
+ubuntu-drivers-common
+

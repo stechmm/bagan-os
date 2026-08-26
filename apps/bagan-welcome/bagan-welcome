@@ -1,0 +1,3 @@
+#!/bin/sh
+exec python3 /usr/lib/bagan-welcome/main.py "$@"
+

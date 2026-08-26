@@ -1,0 +1,8 @@
+* text=auto
+*.sh text eol=lf
+debian/rules text eol=lf
+apps/bagan-welcome/bagan-welcome text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.desktop text eol=lf
+*.list.chroot text eol=lf

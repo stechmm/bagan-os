@@ -1,0 +1,5 @@
+apps/bagan-welcome/main.py usr/lib/bagan-welcome/
+apps/bagan-welcome/bagan-welcome usr/bin/
+apps/bagan-welcome/bagan-welcome.desktop usr/share/applications/
+branding/bagan-os.svg usr/share/icons/hicolor/scalable/apps/
+

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Bagan Welcome
+Name[my]=ပုဂံ ကြိုဆိုမှု
+Comment=Set up Bagan OS
+Comment[my]=ပုဂံ OS ကို စတင်ပြင်ဆင်ပါ
+Exec=bagan-welcome
+Icon=bagan-os
+Terminal=false
+Categories=Settings;System;
+OnlyShowIn=KDE;
+

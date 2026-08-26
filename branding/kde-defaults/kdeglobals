@@ -1,0 +1,10 @@
+[General]
+ColorScheme=BaganLight
+Name=Bagan Light
+
+[KDE]
+SingleClick=false
+
+[Icons]
+Theme=breeze
+
